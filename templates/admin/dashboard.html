@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Quản trị DY FASHION{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h3 class="fw-bold mb-0">Bảng Điều Khiển Quản Trị</h3>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('admin_products') }}" class="btn btn-sm btn-fashion rounded-3">Quản lý Sản phẩm</a>
+    <a href="{{ url_for('admin_categories') }}" class="btn btn-sm btn-outline-dark rounded-3">Danh mục</a>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-sm btn-outline-primary rounded-3">Đơn hàng ({{ pending_orders }})</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 p-3">
+      <small class="text-muted">Tổng sản phẩm</small>
+      <h3 class="fw-bold mb-0 mt-1">{{ total_products }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 p-3">
+      <small class="text-muted">Đơn chờ xác nhận</small>
+      <h3 class="fw-bold text-warning mb-0 mt-1">{{ pending_orders }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 p-3">
+      <small class="text-muted">Doanh thu tháng {{ current_month }}</small>
+      <h3 class="fw-bold text-success mb-0 mt-1">{{ "{:,.0f}".format(monthly_revenue) }}đ</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 p-3">
+      <small class="text-muted">Sản phẩm sắp hết (≤ 5)</small>
+      <h3 class="fw-bold text-danger mb-0 mt-1">{{ low_stock_count }}</h3>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+      <h6 class="fw-bold mb-3">Doanh Thu 7 Ngày Gần Nhất</h6>
+      <div class="d-flex align-items-end justify-content-between gap-2 pt-3" style="height: 200px;">
+        {% for d in chart_data %}
+          {% set pct = ((d.value / max_rev) * 140) | int %}
+          <div class="text-center flex-fill">
+            <div class="small text-muted mb-1" style="font-size: 0.72rem;">{{ (d.value / 1000) | int }}k</div>
+            <div class="bg-teal rounded-top mx-auto" style="width: 28px; height: {{ [pct, 6] | max }}px;"></div>
+            <div class="small fw-semibold mt-1">{{ d.label }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+      <h6 class="fw-bold mb-3 text-danger">Cảnh Báo Sắp Hết Hàng</h6>
+      {% for p in low_stock_products %}
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2 small">
+          <div>
+            <div class="fw-bold">{{ p.name }}</div>
+            <span class="text-muted">{{ p.brand }} • Size {{ p.sizes }}</span>
+          </div>
+          <span class="badge bg-danger rounded-pill">Còn {{ p.stock }}</span>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">Tất cả sản phẩm đều đủ tồn kho.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <h6 class="fw-bold mb-3">Đơn Hàng Mới Nhất</h6>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0 small">
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Khách hàng</th>
+              <th>Tổng tiền</th>
+              <th>Trạng thái</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in recent_orders %}
+            <tr>
+              <td class="fw-bold">#{{ o.id }}</td>
+              <td>{{ o.customer_name }} ({{ o.phone }})</td>
+              <td class="fw-bold text-danger">{{ "{:,.0f}".format(o.total_amount) }}đ</td>
+              <td><span class="badge bg-secondary">{{ o.status }}</span></td>
+              <td class="text-end"><a href="{{ url_for('admin_order_detail', order_id=o.id) }}" class="btn btn-sm btn-outline-dark">Chi tiết</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

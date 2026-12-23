@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if page_key == 'about' %}Giới Thiệu Về VODUCY WEAR®
+  {% elif page_key == 'shipping' %}Chính Sách Giao Hàng & Thanh Toán - VODUCY WEAR®
+  {% elif page_key == 'returns' %}Chính Sách Đổi Trả & Hoàn Tiền - VODUCY WEAR®
+  {% else %}Hướng Dẫn Chọn Size - VODUCY WEAR®{% endif %}
+{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="{{ url_for('products_list') }}" class="text-dark text-decoration-none">Home</a></li>
+    <li class="breadcrumb-item"><a href="{{ url_for('policies') }}" class="text-dark text-decoration-none">Chính sách</a></li>
+    <li class="breadcrumb-item active">
+      {% if page_key == 'about' %}Giới thiệu về VODUCY WEAR®
+      {% elif page_key == 'shipping' %}Chính sách giao hàng &amp; thanh toán
+      {% elif page_key == 'returns' %}Chính sách đổi trả &amp; hoàn tiền
+      {% else %}Hướng dẫn chọn Size{% endif %}
+    </li>
+  </ol>
+</nav>
+
+<div class="border border-dark p-4 p-md-5 bg-white">
+  {% if page_key == 'about' %}
+    <span class="badge bg-danger mb-2">ABOUT US</span>
+    <h2 class="fw-black text-uppercase mb-3">Giới Thiệu Về VODUCY WEAR®</h2>
+    <p class="text-secondary">
+      <strong>VODUCY WEAR®</strong> là thương hiệu thời trang đường phố tối giản (Minimalist Streetwear) định hình phong cách góc cạnh, hiện đại và tính ứng dụng cao trong trang phục hằng ngày.
+    </p>
+    <div class="row g-3 mt-3 small">
+      <div class="col-md-4">
+        <div class="border p-3 bg-light h-100">
+          <div class="fw-bold text-dark mb-1">CHẤT LIỆU CHỌN LỌC</div>
+          <div class="text-muted">Cotton 2 chiều 250gsm, nỉ chân cua 380gsm và vải dù trượt nước cao cấp, bền form sau nhiều lần giặt.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="border p-3 bg-light h-100">
+          <div class="fw-bold text-dark mb-1">FORM DÁNG CHUẨN</div>
+          <div class="text-muted">Nghiên cứu thông số Boxy &amp; Oversize phù hợp với vóc dáng người Việt Nam.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="border p-3 bg-light h-100">
+          <div class="fw-bold text-dark mb-1">CỬA HÀNG TRỰC TIẾP</div>
+          <div class="text-muted">Số 6 Nguyễn Thái Học, TP. Huế • Hotline: 03686 24688.</div>
+        </div>
+      </div>
+    </div>
+
+  {% elif page_key == 'shipping' %}
+    <span class="badge bg-danger mb-2">SHIPPING &amp; PAYMENT</span>
+    <h2 class="fw-black text-uppercase mb-3">Chính Sách Giao Hàng &amp; Thanh Toán</h2>
+    <div class="row g-4 small text-secondary mt-1">
+      <div class="col-md-6">
+        <div class="border p-4 h-100">
+          <h6 class="fw-bold text-dark text-uppercase mb-3">1. Biểu phí &amp; Thời gian vận chuyển</h6>
+          <ul class="ps-3 mb-0">
+            <li class="mb-2"><strong>Miễn phí vận chuyển (0đ)</strong> toàn quốc cho đơn hàng từ <strong>500.000 VND</strong> trở lên.</li>
+            <li class="mb-2">Đơn hàng dưới 500.000 VND: Phí giao hàng tiêu chuẩn toàn quốc <strong>30.000 VND</strong>.</li>
+            <li class="mb-2">Nội thành TP. Huế: Giao nhanh trong <strong>1 – 2 ngày</strong>.</li>
+            <li>Các tỉnh/thành phố khác: Giao hàng từ <strong>2 – 4 ngày</strong> làm việc.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="border p-4 h-100">
+          <h6 class="fw-bold text-dark text-uppercase mb-3">2. Phương thức thanh toán hỗ trợ</h6>
+          <ul class="ps-3 mb-0">
+            <li class="mb-2"><strong>Thanh toán khi nhận hàng (COD):</strong> Khách hàng được kiểm tra ngoại quan sản phẩm trước khi thanh toán cho bưu tá.</li>
+            <li><strong>Chuyển khoản nhanh VietQR:</strong> Quét mã QR ngân hàng tự động điền số tiền và mã đơn hàng, xác nhận tức thì.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  {% elif page_key == 'returns' %}
+    <span class="badge bg-danger mb-2">RETURN &amp; REFUND</span>
+    <h2 class="fw-black text-uppercase mb-3">Chính Sách Đổi Trả &amp; Hoàn Tiền Trong 7 Ngày</h2>
+    <div class="row g-4 small text-secondary mt-1">
+      <div class="col-md-6">
+        <div class="border p-4 bg-light h-100">
+          <h6 class="fw-bold text-dark text-uppercase mb-3">1. Điều kiện chấp nhận đổi trả</h6>
+          <ul class="ps-3 mb-0">
+            <li class="mb-2">Yêu cầu đổi/trả được gửi trong vòng <strong>07 ngày</strong> kể từ thời điểm nhận hàng thành công.</li>
+            <li class="mb-2">Sản phẩm còn nguyên tem mác, túi zip/hộp đi kèm, chưa qua sử dụng hay giặt ủi.</li>
+            <li>Không áp dụng đổi trả với phụ kiện đã qua sử dụng trực tiếp.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="border p-4 bg-light h-100">
+          <h6 class="fw-bold text-dark text-uppercase mb-3">2. Quy định phí vận chuyển &amp; hoàn tiền</h6>
+          <ul class="ps-3 mb-0">
+            <li class="mb-2"><strong>Lỗi từ nhà sản xuất / giao nhầm mẫu, size:</strong> VODUCY WEAR® chịu 100% phí ship 2 chiều hoặc hoàn tiền 100% qua chuyển khoản trong 24h.</li>
+            <li><strong>Đổi size theo nhu cầu cá nhân:</strong> Khách hàng hỗ trợ phí vận chuyển 2 chiều.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    <span class="badge bg-danger mb-2">SIZE CHART</span>
+    <h2 class="fw-black text-uppercase mb-3">Hướng Dẫn Chọn Size Chuẩn</h2>
+    <div class="row g-4 mt-1">
+      <div class="col-md-6">
+        <div class="small fw-bold text-uppercase mb-2">Áo Thun / Polo / Hoodie / Áo Khoác</div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm text-center small mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Size</th>
+                <th>Chiều cao</th>
+                <th>Cân nặng</th>
+                <th>Form mặc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>S</strong></td><td>1m55 – 1m65</td><td>45 – 55 kg</td><td>Vừa vặn / Boxy</td></tr>
+              <tr><td><strong>M</strong></td><td>1m65 – 1m72</td><td>55 – 65 kg</td><td>Thoải mái</td></tr>
+              <tr><td><strong>L</strong></td><td>1m70 – 1m78</td><td>65 – 75 kg</td><td>Oversize chuẩn</td></tr>
+              <tr><td><strong>XL</strong></td><td>1m75 – 1m85</td><td>75 – 88 kg</td><td>Rộng thoải mái</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="small fw-bold text-uppercase mb-2">Quần Jeans &amp; Quần Kaki</div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm text-center small mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Size</th>
+                <th>Vòng eo (cm)</th>
+                <th>Chiều dài (cm)</th>
+                <th>Cân nặng gợi ý</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>29</strong></td><td>74 – 76</td><td>98</td><td>50 – 57 kg</td></tr>
+              <tr><td><strong>30</strong></td><td>77 – 79</td><td>100</td><td>58 – 64 kg</td></tr>
+              <tr><td><strong>31</strong></td><td>80 – 82</td><td>101</td><td>65 – 72 kg</td></tr>
+              <tr><td><strong>32</strong></td><td>83 – 86</td><td>102</td><td>73 – 80 kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<div class="mt-4 d-flex gap-2">
+  <a href="{{ url_for('products_list') }}" class="btn btn-fashion px-4 py-2">← VỀ TRANG CHỦ MUA SẮM</a>
+  <a href="{{ url_for('policies') }}" class="btn btn-outline-dark px-4 py-2">XEM TẤT CẢ CHÍNH SÁCH</a>
+</div>
+{% endblock %}

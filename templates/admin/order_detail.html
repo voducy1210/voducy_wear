@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Chi tiết đơn #{{ order.id }} - DY FASHION{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">Đơn Hàng #{{ order.id }}</h3>
+  <a href="{{ url_for('admin_orders') }}" class="btn btn-outline-secondary btn-sm rounded-3">← Danh sách đơn</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
+      <h6 class="fw-bold mb-3">Sản Phẩm Đã Đặt</h6>
+      {% for item in order.items %}
+        <div class="d-flex justify-content-between border-bottom py-2 small">
+          <div>
+            <strong>{{ item.product.name }}</strong>
+            <span class="badge bg-dark ms-1">Size {{ item.size }}</span>
+            <div class="text-muted">SL: {{ item.quantity }} × {{ "{:,.0f}".format(item.unit_price) }}đ</div>
+          </div>
+          <span class="fw-bold">{{ "{:,.0f}".format(item.unit_price * item.quantity) }}đ</span>
+        </div>
+      {% endfor %}
+      <div class="d-flex justify-content-between fw-bold text-danger fs-5 pt-3">
+        <span>Tổng thanh toán:</span>
+        <span>{{ "{:,.0f}".format(order.total_amount) }}đ</span>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <h6 class="fw-bold mb-3">Lịch Sử Trạng Thái</h6>
+      {% for h in order.histories %}
+        <div class="small mb-1">
+          <span class="badge bg-teal me-2">{{ h.status }}</span>
+          <span class="text-muted">{{ h.created_at.strftime('%d/%m/%Y %H:%M:%S') }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-3 small">
+      <h6 class="fw-bold mb-3">Thông Tin Khách Hàng</h6>
+      <div class="mb-1"><strong>Họ tên:</strong> {{ order.customer_name }}</div>
+      <div class="mb-1"><strong>SĐT:</strong> {{ order.phone }}</div>
+      <div class="mb-1"><strong>Địa chỉ:</strong> {{ order.address }}</div>
+      <div class="mb-1"><strong>Thanh toán:</strong> {{ order.payment_method }}</div>
+      {% if order.note %}<div class="mb-1"><strong>Ghi chú:</strong> {{ order.note }}</div>{% endif %}
+      <div class="mt-2"><strong>Trạng thái hiện tại:</strong> <span class="badge bg-warning text-dark">{{ order.status }}</span></div>
+    </div>
+
+    {% if order.status not in ['Hoàn tất', 'Đã huỷ'] %}
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h6 class="fw-bold mb-3">Cập Nhật Trạng Thái</h6>
+        {% if next_status %}
+          <form method="post" class="mb-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="advance">
+            <input type="hidden" name="status" value="{{ next_status }}">
+            <button class="btn btn-fashion w-100 rounded-3" type="submit">Chuyển sang "{{ next_status }}" →</button>
+          </form>
+        {% endif %}
+        <form method="post" onsubmit="return confirm('Huỷ đơn hàng và hoàn lại tồn kho?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="cancel">
+          <button class="btn btn-outline-danger w-100 rounded-3" type="submit">Huỷ đơn hàng</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

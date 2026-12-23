@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Quản lý đơn hàng - DY FASHION{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fw-bold mb-0">Quản Lý Đơn Hàng</h3>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm rounded-3">← Dashboard</a>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a href="{{ url_for('admin_orders') }}" class="btn btn-sm {{ 'btn-dark' if not status_filter else 'btn-outline-dark' }}">Tất cả ({{ total_all_orders }})</a>
+  {% for st in ['Chờ xác nhận', 'Đang giao', 'Hoàn tất', 'Đã huỷ'] %}
+    <a href="{{ url_for('admin_orders', status=st) }}" class="btn btn-sm {{ 'btn-dark' if status_filter == st else 'btn-outline-dark' }}">
+      {{ st }} ({{ counts_map.get(st, 0) }})
+    </a>
+  {% endfor %}
+</div>
+
+<form method="get" class="d-flex gap-2 mb-3" style="max-width: 420px;">
+  {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+  <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Tìm mã đơn, tên khách, SĐT...">
+  <button class="btn btn-dark btn-sm px-3" type="submit">Tìm</button>
+</form>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+  <table class="table align-middle mb-0 small">
+    <thead class="table-light">
+      <tr>
+        <th>Mã</th>
+        <th>Khách hàng</th>
+        <th>Ngày đặt</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td class="fw-bold">#{{ o.id }}</td>
+        <td>{{ o.customer_name }}<br><small class="text-muted">{{ o.phone }}</small></td>
+        <td>{{ o.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td class="fw-bold text-danger">{{ "{:,.0f}".format(o.total_amount) }}đ</td>
+        <td><span class="badge bg-secondary">{{ o.status }}</span></td>
+        <td class="text-end"><a href="{{ url_for('admin_order_detail', order_id=o.id) }}" class="btn btn-sm btn-outline-primary">Xử lý</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Đặt hàng thành công #{{ order.id }} - DY FASHION{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+      <i class="bi bi-check-circle-fill text-success display-3"></i>
+      <h3 class="fw-bold mt-3">Đặt Hàng Thành Công!</h3>
+      <p class="text-muted">Mã đơn hàng của bạn là <strong class="text-dark">#{{ order.id }}</strong></p>
+
+      <div class="text-start bg-light p-3 rounded-3 my-3 small">
+        <div><strong>Người nhận:</strong> {{ order.customer_name }} — {{ order.phone }}</div>
+        <div><strong>Địa chỉ:</strong> {{ order.address }}</div>
+        <div><strong>Thanh toán:</strong> {{ order.payment_method }}</div>
+        <hr class="my-2">
+        {% for item in order.items %}
+          <div class="d-flex justify-content-between mb-1">
+            <span>{{ item.product.name }} (Size {{ item.size }}) × {{ item.quantity }}</span>
+            <span class="fw-semibold">{{ "{:,.0f}".format(item.unit_price * item.quantity) }}đ</span>
+          </div>
+        {% endfor %}
+        <div class="d-flex justify-content-between fw-bold text-danger pt-2 border-top mt-2 fs-6">
+          <span>Tổng cộng (đã gồm ship):</span>
+          <span>{{ "{:,.0f}".format(order.total_amount) }}đ</span>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center gap-2 mt-2">
+        <a href="{{ url_for('my_orders') }}" class="btn btn-fashion px-4 rounded-pill">Xem đơn hàng của tôi</a>
+        <a href="{{ url_for('products_list') }}" class="btn btn-outline-secondary px-4 rounded-pill">Tiếp tục mua sắm</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

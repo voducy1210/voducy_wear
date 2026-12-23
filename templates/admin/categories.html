@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Danh mục thời trang - DY FASHION{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">Quản Lý Danh Mục Thời Trang</h3>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm rounded-3">← Dashboard</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <h6 class="fw-bold mb-3">{{ 'Sửa Danh Mục' if edit_cat else 'Thêm Danh Mục Mới' }}</h6>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        {% if edit_cat %}<input type="hidden" name="edit_id" value="{{ edit_cat.id }}">{% endif %}
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{{ form.name.label.text }}</label>
+          {{ form.name(class="form-control rounded-3") }}
+          {% for e in form.name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{{ form.description.label.text }}</label>
+          {{ form.description(class="form-control rounded-3") }}
+        </div>
+        <button class="btn btn-fashion w-100 rounded-3" type="submit">{{ 'Cập nhật' if edit_cat else 'Thêm danh mục' }}</button>
+        {% if edit_cat %}
+          <a href="{{ url_for('admin_categories') }}" class="btn btn-outline-secondary w-100 rounded-3 mt-2">Huỷ sửa</a>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <table class="table align-middle mb-0 small">
+        <thead class="table-light">
+          <tr>
+            <th>Tên danh mục</th>
+            <th>Mô tả</th>
+            <th>Số SP</th>
+            <th class="text-end">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cat, count in rows %}
+          <tr>
+            <td class="fw-bold">{{ cat.name }}</td>
+            <td class="text-muted">{{ cat.description or '—' }}</td>
+            <td><span class="badge bg-secondary">{{ count }}</span></td>
+            <td class="text-end">
+              <a href="{{ url_for('admin_categories', edit_id=cat.id) }}" class="btn btn-sm btn-outline-primary">Sửa</a>
+              {% if count == 0 %}
+                <form method="post" action="{{ url_for('admin_category_delete', cat_id=cat.id) }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Xoá</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

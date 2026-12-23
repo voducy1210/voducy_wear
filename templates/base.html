@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VODUCY WEAR®{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --noc-black: #000000;
+      --noc-dark: #111111;
+      --noc-red: #d0021b;
+      --noc-border: #e5e7eb;
+      --noc-bg-gray: #f6f6f6;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--noc-dark);
+      font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
+    }
+
+    /* Ép khung vuông / chữ nhật sắc nét toàn bộ website */
+    .card, .btn, .form-control, .form-select, .alert, .badge,
+    .dropdown-menu, .table, .modal-content, .input-group-text,
+    .rounded-3, .rounded-4, .rounded-pill {
+      border-radius: 0 !important;
+    }
+
+    .card {
+      border: 1px solid var(--noc-border) !important;
+      box-shadow: none !important;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--noc-black) !important;
+      box-shadow: none !important;
+    }
+
+    .text-teal { color: var(--noc-black) !important; }
+    .bg-teal { background-color: var(--noc-black) !important; color: #fff !important; }
+    .text-danger { color: var(--noc-red) !important; }
+
+    .btn-fashion {
+      background-color: var(--noc-black);
+      color: #ffffff;
+      border: 1px solid var(--noc-black);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.2s ease;
+    }
+    .btn-fashion:hover {
+      background-color: #262626;
+      border-color: #262626;
+      color: #ffffff;
+    }
+
+    /* Navbar tối giản đồng bộ các mục */
+    .navbar-nocturnal {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--noc-border);
+      padding: 13px 0;
+    }
+    .navbar-nocturnal .nav-link {
+      color: var(--noc-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .navbar-nocturnal .nav-link:hover {
+      color: var(--noc-black);
+      opacity: 0.7;
+    }
+    .navbar-nocturnal .nav-link.active-nav {
+      color: var(--noc-black);
+      font-weight: 800;
+      border-bottom: 2px solid var(--noc-black);
+    }
+
+    .brand-wordmark {
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.55rem;
+      letter-spacing: -1px;
+      color: var(--noc-black) !important;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .brand-wordmark sup {
+      font-size: 0.65rem;
+      font-style: normal;
+      font-weight: 700;
+      margin-left: 1px;
+    }
+    .nav-icon-btn {
+      color: var(--noc-black);
+      font-size: 1.18rem;
+      position: relative;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 6px;
+      background: transparent;
+      border: none;
+    }
+    .nav-icon-btn:hover { opacity: 0.7; color: var(--noc-black); }
+    .cart-dot-badge {
+      position: absolute;
+      top: 0;
+      right: -2px;
+      background: var(--noc-black);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50% !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-dot-badge.heart-badge {
+      background: var(--noc-red);
+    }
+
+    /* Tab bên trong Modal Đăng nhập / Đăng ký */
+    .auth-tab-btn {
+      border: 1px solid var(--noc-border);
+      background: #f9fafb;
+      color: #52525b;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .auth-tab-btn.active {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-color: #000000 !important;
+    }
+
+    /* Footer 3 cột */
+    .site-footer {
+      background-color: #fafafa;
+      border-top: 1px solid var(--noc-border);
+      color: #4b5563;
+      font-size: 0.9rem;
+    }
+    .footer-heading {
+      color: #111111;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .footer-link {
+      display: block;
+      color: #4b5563;
+      text-decoration: none;
+      margin-bottom: 9px;
+      transition: color 0.15s;
+    }
+    .footer-link:hover {
+      color: #000000;
+      text-decoration: underline;
+    }
+    .social-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50% !important;
+      border: 1px solid #111111;
+      color: #111111;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .social-circle-btn:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+    .payment-pill-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #111111;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- THANH CÔNG CỤ -->
+  <nav class="navbar navbar-expand-lg navbar-nocturnal sticky-top">
+    <div class="container">
+      <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+
+      <a class="brand-wordmark d-lg-none mx-auto" href="{{ url_for('products_list') }}">
+        VODUCY WEAR<sup>®</sup>
+      </a>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'products_list' %}active-nav{% endif %}"
+               href="{{ url_for('products_list') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'new_arrivals' %}active-nav{% endif %}"
+               href="{{ url_for('new_arrivals') }}">Sản phẩm mới</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'bestsellers' %}active-nav{% endif %}"
+               href="{{ url_for('bestsellers') }}">Bán chạy</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'policies' %}active-nav{% endif %}"
+               href="{{ url_for('policies') }}">Chính sách</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'contact' %}active-nav{% endif %}"
+               href="{{ url_for('contact') }}">Liên hệ</a>
+          </li>
+
+          {% if current_user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'my_orders' %}active-nav{% endif %}"
+                 href="{{ url_for('my_orders') }}">Đơn hàng</a>
+            </li>
+          {% endif %}
+          {% if current_user.is_authenticated and current_user.is_admin %}
+            <li class="nav-item">
+              <a class="nav-link fw-bold text-danger {% if request.endpoint and request.endpoint.startswith('admin_') %}active-nav{% endif %}"
+                 href="{{ url_for('admin_dashboard') }}">
+                Quản trị
+                {% if pending_orders_count > 0 %}
+                  <span class="badge bg-dark text-white ms-1">{{ pending_orders_count }}</span>
+                {% endif %}
+              </a>
+            </li>
+          {% endif %}
+        </ul>
+
+        <!-- Logo thương hiệu ở chính giữa -->
+        <a class="brand-wordmark d-none d-lg-block mx-auto" href="{{ url_for('products_list') }}">
+          VODUCY WEAR<sup>®</sup>
+        </a>
+
+        <!-- Cụm Icon bên phải -->
+        <div class="d-flex align-items-center gap-3 ms-auto mt-2 mt-lg-0">
+          <a href="{{ url_for('products_list') }}#search-bar" class="nav-icon-btn" title="Tìm kiếm & Bộ lọc">
+            <i class="bi bi-search"></i>
+          </a>
+
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('wishlist_view') }}" class="nav-icon-btn" title="Sản phẩm yêu thích">
+              <i class="bi {{ 'bi-heart-fill text-danger' if request.endpoint == 'wishlist_view' else 'bi-heart' }}"></i>
+              {% if wishlist_count > 0 %}
+                <span class="cart-dot-badge heart-badge">{{ wishlist_count }}</span>
+              {% endif %}
+            </a>
+          {% else %}
+            <button type="button" class="nav-icon-btn" title="Sản phẩm yêu thích"
+                    onclick="openAuthModal('login', 'Vui lòng đăng nhập để lưu và xem sản phẩm Yêu thích!')">
+              <i class="bi bi-heart"></i>
+            </button>
+          {% endif %}
+
+          {% if current_user.is_authenticated %}
+            <div class="dropdown">
+              <a href="#" class="nav-icon-btn dropdown-toggle" data-bs-toggle="dropdown" title="{{ current_user.full_name }}">
+                <i class="bi bi-person"></i>
+                <span class="small fw-semibold ms-1 d-none d-xl-inline">{{ current_user.full_name }}</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end border">
+                <li class="px-3 py-1 small text-muted">
+                  {{ current_user.email }}<br>
+                  <strong>{{ 'Quản trị viên' if current_user.is_admin else 'Khách hàng' }}</strong>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item small" href="{{ url_for('wishlist_view') }}">Sản phẩm yêu thích ({{ wishlist_count }})</a></li>
+                <li><a class="dropdown-item small" href="{{ url_for('my_orders') }}">Đơn hàng của tôi</a></li>
+                {% if current_user.is_admin %}
+                  <li><a class="dropdown-item small" href="{{ url_for('admin_dashboard') }}">Trang quản trị</a></li>
+                {% endif %}
+                <li><a class="dropdown-item small text-danger" href="{{ url_for('logout') }}">Đăng xuất</a></li>
+              </ul>
+            </div>
+          {% else %}
+            <button type="button" class="nav-icon-btn" title="Đăng nhập / Đăng ký"
+                    onclick="openAuthModal('login', 'Đăng nhập tài khoản VODUCY WEAR®')">
+              <i class="bi bi-person"></i>
+            </button>
+          {% endif %}
+
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('cart_view') }}" class="nav-icon-btn" title="Giỏ hàng">
+              <i class="bi bi-bag"></i>
+              <span class="cart-dot-badge">{{ cart_count }}</span>
+            </a>
+          {% else %}
+            <button type="button" class="nav-icon-btn" title="Giỏ hàng"
+                    onclick="openAuthModal('login', 'Vui lòng đăng nhập để xem giỏ hàng và mua sắm!')">
+              <i class="bi bi-bag"></i>
+              <span class="cart-dot-badge">0</span>
+            </button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 flex-grow-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show border" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+<!-- FOOTER 3 CỘT -->
+  <footer id="site-footer" class="site-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <!-- Cột 1: Thông tin liên hệ -->
+        <div class="col-md-5">
+          <div class="footer-heading">LIÊN HỆ</div>
+          <div class="fw-bold text-dark mb-2">VODUCY WEAR® Studio</div>
+          <div class="mb-2">
+            <i class="bi bi-geo-alt-fill text-danger me-2"></i>Số 6 Nguyễn Thái Học, TP. Huế
+          </div>
+          <div class="mb-2">
+            <i class="bi bi-telephone-fill text-danger me-2"></i>Hotline: 03686 24688
+          </div>
+          <div>
+            <i class="bi bi-envelope-fill text-secondary me-2"></i>Email: contact@voducywear.vn
+          </div>
+        </div>
+
+        <!-- Cột 2: Điều khoản & Thông tin (đã chuyển Liên hệ sang đây) -->
+        <div class="col-md-4">
+          <div class="footer-heading">ĐIỀU KHOẢN &amp; THÔNG TIN</div>
+          <a href="{{ url_for('about_page') }}" target="_blank" rel="noopener" class="footer-link">
+            Giới thiệu về VODUCY WEAR®
+          </a>
+          <a href="{{ url_for('shipping_policy') }}" target="_blank" rel="noopener" class="footer-link">
+            Chính sách giao hàng &amp; thanh toán
+          </a>
+          <a href="{{ url_for('return_policy') }}" target="_blank" rel="noopener" class="footer-link">
+            Chính sách đổi trả &amp; hoàn tiền
+          </a>
+          <a href="{{ url_for('size_guide') }}" target="_blank" rel="noopener" class="footer-link">
+            Hướng dẫn chọn Size
+          </a>
+          <a href="{{ url_for('contact') }}" class="footer-link">
+            Liên hệ trực tuyến
+          </a>
+        </div>
+
+        <!-- Cột 3: Mạng xã hội (icon Instagram) & Thanh toán -->
+        <div class="col-md-3">
+          <div class="footer-heading">MẠNG XÃ HỘI</div>
+          <div class="d-flex gap-2 mb-4">
+            <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-circle-btn" title="Facebook">f</a>
+            <a href="https://instagram.com/voducy" target="_blank" rel="noopener" class="social-circle-btn" title="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+
+          <div class="footer-heading">CHẤP NHẬN THANH TOÁN</div>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="payment-pill-box">
+              <i class="bi bi-qr-code-scan"></i> VietQR
+            </span>
+            <span class="payment-pill-box">
+              <i class="bi bi-cash-stack"></i> COD
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-3 opacity-25">
+
+      <div class="text-center small text-muted pt-1">
+        © 2026 VODUCY WEAR by Võ Đức Ý. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- POPUP MODAL ĐĂNG NHẬP / ĐĂNG KÝ NGAY TRÊN TRANG HIỆN TẠI -->
+  {% if not current_user.is_authenticated %}
+  {% set current_clean_path = request.full_path.rstrip('?') %}
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-dark">
+        <div class="modal-header border-bottom pb-2">
+          <div>
+            <span class="fw-black fst-italic fs-5">VODUCY WEAR<sup>®</sup></span>
+            <div id="authModalNotice" class="small text-danger fw-semibold mt-1">
+              Vui lòng đăng nhập để thêm sản phẩm yêu thích hoặc mua hàng!
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="row g-0 mb-3">
+            <div class="col-6">
+              <button type="button" id="tabLoginBtn" class="btn auth-tab-btn active w-100 py-2" onclick="switchAuthTab('login')">
+                ĐĂNG NHẬP
+              </button>
+            </div>
+            <div class="col-6">
+              <button type="button" id="tabRegisterBtn" class="btn auth-tab-btn w-100 py-2" onclick="switchAuthTab('register')">
+                ĐĂNG KÝ MỚI
+              </button>
+            </div>
+          </div>
+
+          <div id="modalLoginPane">
+            <form method="post" action="{{ url_for('login', next=current_clean_path) }}">
+              {{ modal_login_form.hidden_tag() }}
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-uppercase">Email</label>
+                {{ modal_login_form.email(class="form-control", placeholder="khach@dyfashion.vn") }}
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-uppercase">Mật khẩu</label>
+                {{ modal_login_form.password(class="form-control", placeholder="••••••••") }}
+              </div>
+              <button type="submit" class="btn btn-fashion w-100 py-2">ĐĂNG NHẬP NGAY</button>
+            </form>
+
+            <div class="border bg-light p-2 mt-3 small text-muted">
+              <div class="fw-bold text-dark">Tài khoản thử nghiệm nhanh:</div>
+              <div>• Khách hàng: <code>khach@dyfashion.vn</code> / <code>123456</code></div>
+              <div>• Quản trị: <code>admin@dyfashion.vn</code> / <code>admin123</code></div>
+            </div>
+          </div>
+
+          <div id="modalRegisterPane" class="d-none">
+            <form method="post" action="{{ url_for('register', next=current_clean_path) }}">
+              {{ modal_register_form.hidden_tag() }}
+              <div class="mb-2">
+                <label class="form-label small fw-bold">Họ và tên</label>
+                {{ modal_register_form.full_name(class="form-control form-control-sm", placeholder="Nguyễn Văn A") }}
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <label class="form-label small fw-bold">Email</label>
+                  {{ modal_register_form.email(class="form-control form-control-sm", placeholder="email@gmail.com") }}
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold">Số điện thoại</label>
+                  {{ modal_register_form.phone(class="form-control form-control-sm", placeholder="0905xxxxxx") }}
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-bold">Địa chỉ nhận hàng</label>
+                {{ modal_register_form.address(class="form-control form-control-sm", placeholder="Số nhà, đường, tỉnh/thành") }}
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-bold">Mật khẩu (≥ 6 ký tự)</label>
+                  {{ modal_register_form.password(class="form-control form-control-sm", placeholder="••••••") }}
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold">Nhập lại mật khẩu</label>
+                  {{ modal_register_form.confirm_password(class="form-control form-control-sm", placeholder="••••••") }}
+                </div>
+              </div>
+              <button type="submit" class="btn btn-fashion w-100 py-2">TẠO TÀI KHOẢN &amp; ĐĂNG NHẬP</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function switchAuthTab(tab) {
+      const loginPane = document.getElementById('modalLoginPane');
+      const regPane = document.getElementById('modalRegisterPane');
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const regBtn = document.getElementById('tabRegisterBtn');
+      if (!loginPane || !regPane) return;
+
+      if (tab === 'register') {
+        loginPane.classList.add('d-none');
+        regPane.classList.remove('d-none');
+        loginBtn.classList.remove('active');
+        regBtn.classList.add('active');
+      } else {
+        regPane.classList.add('d-none');
+        loginPane.classList.remove('d-none');
+        regBtn.classList.remove('active');
+        loginBtn.classList.add('active');
+      }
+    }
+
+    function openAuthModal(tab = 'login', customMsg = '') {
+      const modalEl = document.getElementById('authModal');
+      if (!modalEl) return;
+      if (customMsg) {
+        const notice = document.getElementById('authModalNotice');
+        if (notice) notice.textContent = customMsg;
+      }
+      switchAuthTab(tab);
+      const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      modal.show();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const params = new URLSearchParams(window.location.search);
+      const autoTab = params.get('open_auth');
+      if (autoTab) {
+        openAuthModal(autoTab);
+      }
+    });
+  </script>
+</body>
+</html>

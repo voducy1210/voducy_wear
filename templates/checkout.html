@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Thanh toán - DY FASHION{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4">Thông Tin Giao Hàng &amp; Thanh Toán</h3>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ form.customer_name.label.text }}</label>
+            {{ form.customer_name(class="form-control rounded-3") }}
+            {% for e in form.customer_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ form.phone.label.text }}</label>
+            {{ form.phone(class="form-control rounded-3") }}
+            {% for e in form.phone.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ form.email.label.text }}</label>
+          {{ form.email(class="form-control rounded-3") }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ form.address.label.text }}</label>
+          {{ form.address(class="form-control rounded-3") }}
+          {% for e in form.address.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ form.payment_method.label.text }}</label>
+          {{ form.payment_method(class="form-select rounded-3") }}
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">{{ form.note.label.text }}</label>
+          {{ form.note(class="form-control rounded-3", rows="2", placeholder="Ví dụ: Giao giờ hành chính...") }}
+        </div>
+        <button type="submit" class="btn btn-fashion w-100 py-2 rounded-3 fs-6">Xác nhận đặt hàng</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <h5 class="fw-bold mb-3">Chi Tiết Sản Phẩm ({{ items|length }})</h5>
+      {% for item in items %}
+        <div class="d-flex justify-content-between align-items-center mb-2 small">
+          <div>
+            <strong>{{ item.product.name }}</strong>
+            <span class="badge bg-secondary ms-1">Size {{ item.size }}</span>
+            <div class="text-muted">SL: {{ item.quantity }} × {{ "{:,.0f}".format(item.product.price) }}đ</div>
+          </div>
+          <span class="fw-bold">{{ "{:,.0f}".format(item.subtotal) }}đ</span>
+        </div>
+      {% endfor %}
+      <hr>
+      <div class="d-flex justify-content-between small mb-1">
+        <span>Tạm tính:</span><span>{{ "{:,.0f}".format(subtotal) }}đ</span>
+      </div>
+      <div class="d-flex justify-content-between small mb-2">
+        <span>Phí giao hàng:</span><span>{{ 'Miễn phí' if shipping_fee == 0 else "{:,.0f}đ".format(shipping_fee) }}</span>
+      </div>
+      <div class="d-flex justify-content-between fs-5 fw-bold text-danger pt-2 border-top">
+        <span>Tổng thanh toán:</span><span>{{ "{:,.0f}".format(grand_total) }}đ</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Đăng ký tài khoản - DY FASHION{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <div class="text-center mb-4">
+        <h3 class="fw-bold mb-1">Tạo Tài Khoản Khách Hàng</h3>
+        <p class="text-muted small mb-0">Lưu sẵn địa chỉ nhận hàng và quản lý lịch sử mua sắm</p>
+      </div>
+
+      <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ form.full_name.label.text }}</label>
+          {{ form.full_name(class="form-control rounded-3", placeholder="Nguyễn Văn A") }}
+          {% for err in form.full_name.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ form.email.label.text }}</label>
+            {{ form.email(class="form-control rounded-3", placeholder="email@gmail.com") }}
+            {% for err in form.email.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ form.phone.label.text }}</label>
+            {{ form.phone(class="form-control rounded-3", placeholder="0905xxxxxx") }}
+            {% for err in form.phone.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ form.address.label.text }}</label>
+          {{ form.address(class="form-control rounded-3", placeholder="Số nhà, tên đường, phường/xã, tỉnh/thành") }}
+          {% for err in form.address.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ form.password.label.text }}</label>
+            {{ form.password(class="form-control rounded-3", placeholder="Tối thiểu 6 ký tự") }}
+            {% for err in form.password.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ form.confirm_password.label.text }}</label>
+            {{ form.confirm_password(class="form-control rounded-3", placeholder="Nhập lại mật khẩu") }}
+            {% for err in form.confirm_password.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-fashion w-100 py-2 rounded-3">Đăng ký tài khoản</button>
+      </form>
+
+      <div class="text-center mt-3 small">
+        Đã có tài khoản? <a href="{{ url_for('login') }}" class="text-teal fw-bold text-decoration-none">Đăng nhập</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

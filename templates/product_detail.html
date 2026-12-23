@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - VODUCY WEAR®{% endblock %}
+
+{% block content %}
+{% set is_liked = product.id in wishlist_ids %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="{{ url_for('products_list') }}" class="text-dark text-decoration-none">Home</a></li>
+    <li class="breadcrumb-item active">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="card p-4">
+  <div class="row g-4 align-items-center">
+    <div class="col-md-5">
+      <div class="bg-light d-flex align-items-center justify-content-center border" style="aspect-ratio: 1/1;">
+        {% if product.image %}
+          <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="w-100 h-100 object-fit-cover" alt="{{ product.name }}">
+        {% else %}
+          <div class="text-center text-muted p-4">
+            <i class="bi bi-bag display-1"></i>
+            <div class="mt-2 fw-semibold text-dark">{{ product.name }}</div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <span class="badge bg-dark mb-2">{{ product.category.name }}</span>
+      <h2 class="fw-bold mb-2">{{ product.name }}</h2>
+      <div class="text-muted small mb-3">
+        Thương hiệu: <strong class="text-dark">{{ product.brand }}</strong> •
+        Màu sắc: <strong class="text-dark">{{ product.color }}</strong> •
+        Chất liệu: <strong class="text-dark">{{ product.material }}</strong>
+      </div>
+
+      <div class="d-flex align-items-baseline gap-2 mb-3">
+        <h3 class="fw-bold text-danger mb-0">{{ "{:,.0f}".format(product.price) }} VND</h3>
+        <span class="text-muted text-decoration-line-through small">{{ "{:,.0f}".format((product.price * 1.15) | int) }} VND</span>
+      </div>
+
+      <p class="text-secondary">{{ product.description or "Sản phẩm thời trang chính hãng VODUCY WEAR®." }}</p>
+
+      <div class="small mb-3">
+        Tồn kho hiện tại: <strong>{{ product.stock }}</strong> sản phẩm
+        {% if in_cart_total > 0 %}
+          <span class="text-dark fw-semibold ms-2">(Đã có {{ in_cart_total }} trong giỏ hàng)</span>
+        {% endif %}
+      </div>
+
+      {% if max_can_add > 0 %}
+        <form method="post" id="detailCartForm">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-uppercase">Chọn kích cỡ (Size):</label>
+            <div class="d-flex flex-wrap gap-2">
+              {% for sz in sizes %}
+                <input type="radio" class="btn-check" name="size" id="size_{{ loop.index }}" value="{{ sz }}" {% if loop.first %}checked{% endif %}>
+                <label class="btn btn-outline-dark px-3 fw-semibold" for="size_{{ loop.index }}">{{ sz }}</label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-end gap-2 mt-4">
+            <div style="width: 110px;">
+              <label class="form-label small fw-semibold mb-1">Số lượng</label>
+              <input type="number" name="quantity" value="1" min="1" max="{{ max_can_add }}" class="form-control">
+            </div>
+
+            {% if current_user.is_authenticated %}
+              <button type="submit" class="btn btn-fashion px-4 py-2">
+                <i class="bi bi-bag-plus me-1"></i> THÊM VÀO GIỎ HÀNG
+              </button>
+            {% else %}
+              <button type="button" class="btn btn-fashion px-4 py-2"
+                      onclick="openAuthModal('login', 'Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!')">
+                <i class="bi bi-bag-plus me-1"></i> THÊM VÀO GIỎ HÀNG
+              </button>
+            {% endif %}
+
+            {% if current_user.is_authenticated %}
+              <button type="submit" form="detailWishlistForm"
+                      class="btn {{ 'btn-danger' if is_liked else 'btn-outline-dark' }} px-3 py-2">
+                <i class="bi {{ 'bi-heart-fill' if is_liked else 'bi-heart' }} me-1"></i>
+                {{ 'ĐÃ YÊU THÍCH' if is_liked else 'YÊU THÍCH' }}
+              </button>
+            {% else %}
+              <button type="button" class="btn btn-outline-dark px-3 py-2"
+                      onclick="openAuthModal('login', 'Vui lòng đăng nhập để lưu sản phẩm yêu thích!')">
+                <i class="bi bi-heart me-1"></i> YÊU THÍCH
+              </button>
+            {% endif %}
+          </div>
+        </form>
+
+        {% if current_user.is_authenticated %}
+          <form method="post" id="detailWishlistForm" action="{{ url_for('toggle_wishlist', product_id=product.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          </form>
+        {% endif %}
+      {% else %}
+        <div class="alert alert-warning mb-0">
+          Sản phẩm này đã hết hàng hoặc bạn đã thêm tối đa số lượng tồn kho vào giỏ.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

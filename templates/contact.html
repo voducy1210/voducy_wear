@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Liên Hệ - VODUCY WEAR®{% endblock %}
+
+{% block content %}
+<div class="border border-dark p-4 mb-4 bg-white">
+  <span class="badge bg-danger mb-2">CONTACT US</span>
+  <h2 class="fw-black text-uppercase mb-1">Liên Hệ VODUCY WEAR® Studio</h2>
+  <p class="text-muted small mb-0">
+    Hỗ trợ tư vấn kích cỡ, kiểm tra đơn hàng và giải đáp thắc mắc 24/7.
+  </p>
+</div>
+
+<div class="row g-4">
+  <!-- Cột thông tin cửa hàng -->
+  <div class="col-md-5">
+    <div class="card p-4 h-100 bg-light">
+      <h5 class="fw-bold text-uppercase mb-3">Thông Tin Cửa Hàng</h5>
+      <div class="mb-3 small">
+        <div class="fw-bold text-dark"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Địa chỉ Studio:</div>
+        <div class="text-secondary ps-4">Số 6 Nguyễn Thái Học, TP. Huế</div>
+      </div>
+      <div class="mb-3 small">
+        <div class="fw-bold text-dark"><i class="bi bi-telephone-fill text-danger me-2"></i>Hotline / Zalo:</div>
+        <div class="text-secondary ps-4">03686 24688</div>
+      </div>
+      <div class="mb-3 small">
+        <div class="fw-bold text-dark"><i class="bi bi-envelope-fill text-dark me-2"></i>Email hỗ trợ:</div>
+        <div class="text-secondary ps-4">contact@voducywear.vn</div>
+      </div>
+      <div class="mb-4 small">
+        <div class="fw-bold text-dark"><i class="bi bi-clock-fill text-dark me-2"></i>Giờ mở cửa:</div>
+        <div class="text-secondary ps-4">08:30 – 21:30 (Tất cả các ngày trong tuần)</div>
+      </div>
+
+      <div class="mt-auto pt-3 border-top">
+        <div class="small fw-bold text-uppercase mb-2">Kênh kết nối nhanh</div>
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-outline-dark btn-sm"><i class="bi bi-facebook me-1"></i>Facebook</a>
+          <a href="#" class="btn btn-outline-dark btn-sm"><i class="bi bi-chat-dots me-1"></i>Zalo OA</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cột biểu mẫu gửi tin nhắn -->
+  <div class="col-md-7">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold text-uppercase mb-3">Gửi Tin Nhắn Cho Chúng Tôi</h5>
+      <form method="post" action="{{ url_for('contact') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold">Họ và tên *</label>
+            <input type="text" name="full_name" class="form-control" required
+                   value="{{ current_user.full_name if current_user.is_authenticated else '' }}"
+                   placeholder="Nhập họ tên của bạn">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold">Số điện thoại *</label>
+            <input type="text" name="phone" class="form-control" required
+                   value="{{ current_user.phone if current_user.is_authenticated and current_user.phone else '' }}"
+                   placeholder="0905xxxxxx">
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold">Email</label>
+            <input type="email" name="email" class="form-control"
+                   value="{{ current_user.email if current_user.is_authenticated else '' }}"
+                   placeholder="email@gmail.com">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold">Vấn đề cần hỗ trợ</label>
+            <select name="topic" class="form-select">
+              <option>Tư vấn chọn Size / Sản phẩm</option>
+              <option>Kiểm tra tình trạng đơn hàng</option>
+              <option>Yêu cầu đổi trả / hoàn tiền</option>
+              <option>Góp ý &amp; Hợp tác</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Nội dung lời nhắn *</label>
+          <textarea name="message" rows="4" class="form-control" required
+                    placeholder="Nhập nội dung cần VODUCY WEAR® hỗ trợ..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-fashion px-4 py-2">
+          <i class="bi bi-send me-1"></i> GỬI LIÊN HỆ
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

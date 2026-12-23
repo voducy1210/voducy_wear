@@ -1,0 +1,467 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if page_mode == 'new' %}Sản Phẩm Mới - VODUCY WEAR®
+  {% elif page_mode == 'bestseller' %}Sản Phẩm Bán Chạy - VODUCY WEAR®
+  {% else %}VODUCY WEAR® - Streetwear & Minimalist Clothing{% endif %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .editorial-banner {
+    border: 1px solid #000000;
+    background-color: #f6f6f6;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner-slide-dark {
+    background: linear-gradient(110deg, #0a0a0a 0%, #1c1c1c 60%, #2b2b2b 100%);
+    color: #ffffff;
+    padding: 52px 44px;
+  }
+  .banner-slide-light {
+    background: linear-gradient(110deg, #f4f4f5 0%, #ffffff 65%, #e4e4e7 100%);
+    color: #111111;
+    padding: 52px 44px;
+  }
+  .banner-kicker {
+    display: inline-block;
+    background-color: #d0021b;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+  }
+
+  /* Header riêng cho tab Sản phẩm mới & Bán chạy */
+  .subpage-header {
+    border: 1px solid #000000;
+    background: #ffffff;
+    padding: 26px 30px;
+  }
+
+  /* Khung bộ lọc & tìm kiếm */
+  .filter-toolbar {
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    padding: 14px;
+  }
+  .cat-tab {
+    display: inline-block;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #111111;
+    border: 1px solid #d4d4d8;
+    background: #ffffff;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .cat-tab:hover, .cat-tab.active {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+
+  /* Lưới sản phẩm khung vuông viền mảnh */
+  .nocturnal-grid {
+    border-top: 1px solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
+  }
+  .nocturnal-card {
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+    padding: 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.2s ease;
+  }
+  .nocturnal-card:hover {
+    background-color: #fafafa;
+  }
+
+  .nocturnal-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #f6f6f6;
+    overflow: hidden;
+    display: block;
+  }
+  .nocturnal-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .nocturnal-card:hover .nocturnal-img-box img {
+    transform: scale(1.04);
+  }
+
+  .wishlist-heart-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 34px;
+    height: 34px;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    z-index: 3;
+    transition: all 0.15s ease;
+  }
+  .wishlist-heart-btn:hover {
+    border-color: #000000;
+    transform: scale(1.06);
+  }
+  .wishlist-heart-btn.liked {
+    color: #d0021b;
+    border-color: #d0021b;
+  }
+
+  .sale-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #d0021b;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    letter-spacing: 0.3px;
+    z-index: 2;
+  }
+  .sale-tag.sold-out, .sale-tag.new-drop {
+    background-color: #000000;
+  }
+
+  .quick-bag-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #e5e7eb;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.15s ease;
+    z-index: 2;
+  }
+  .quick-bag-btn:hover {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+
+  .product-title-link {
+    color: #111111;
+    font-weight: 700;
+    font-size: 0.96rem;
+    text-decoration: none;
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+  .product-title-link:hover {
+    text-decoration: underline;
+    color: #000000;
+  }
+
+  .swatch-box {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .color-square {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #111111;
+    background-color: #111111;
+    display: inline-block;
+  }
+  .size-mini-tag {
+    font-size: 0.72rem;
+    color: #52525b;
+    border: 1px solid #d4d4d8;
+    padding: 1px 6px;
+    background: #ffffff;
+  }
+
+  .price-current {
+    color: #d0021b;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+  .price-old {
+    color: #9ca3af;
+    font-size: 0.8rem;
+    text-decoration: line-through;
+    display: block;
+    line-height: 1.2;
+  }
+</style>
+
+{% if page_mode == 'new' %}
+  <!-- HEADER RIÊNG CHO TAB: SẢN PHẨM MỚI -->
+  <div class="subpage-header mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="banner-kicker mb-2">NEW ARRIVALS • DROP 2026</span>
+        <h2 class="fw-black text-uppercase mb-1">Sản Phẩm Mới Ra Mắt</h2>
+        <p class="text-muted small mb-0">
+          Cập nhật các thiết kế áo thun boxy, hoodie và phụ kiện streetwear mới nhất tại VODUCY WEAR® Studio.
+        </p>
+      </div>
+      <a href="{{ url_for('products_list') }}" class="btn btn-outline-dark btn-sm px-3">← Về Trang chủ</a>
+    </div>
+  </div>
+
+{% elif page_mode == 'bestseller' %}
+  <!-- HEADER RIÊNG CHO TAB: BÁN CHẠY -->
+  <div class="subpage-header mb-4" style="background: #111111; color: #ffffff;">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="banner-kicker mb-2">TOP TRENDING • BESTSELLERS</span>
+        <h2 class="fw-black text-uppercase mb-1">Sản Phẩm Bán Chạy Nhất</h2>
+        <p class="text-light opacity-75 small mb-0">
+          Xếp hạng tự động theo số lượng đơn đặt hàng thực tế và mức độ săn đón của khách hàng VODUCY WEAR®.
+        </p>
+      </div>
+      <a href="{{ url_for('products_list') }}" class="btn btn-outline-light btn-sm px-3">← Về Trang chủ</a>
+    </div>
+  </div>
+
+{% else %}
+  <!-- BANNER TRANG CHỦ (HOME) -->
+  <div id="heroBanner" class="carousel slide editorial-banner mb-4" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="banner-slide-dark">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <span class="banner-kicker mb-3">SEASON DROP 2026 • GIẢM ĐẾN 15%</span>
+              <h1 class="display-6 fw-black text-uppercase mb-2" style="letter-spacing: -0.5px;">
+                VODUCY WEAR® ESSENTIAL COLLECTION
+              </h1>
+              <p class="text-light opacity-75 mb-4">
+                Form dáng Boxy &amp; Oversize chuẩn Streetwear. Miễn phí vận chuyển toàn quốc cho đơn hàng từ 500.000đ.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="#catalog" class="btn btn-light fw-bold px-4 py-2">KHÁM PHÁ NGAY →</a>
+                {% if not current_user.is_authenticated %}
+                  <button type="button" class="btn btn-outline-light px-4 py-2"
+                          onclick="openAuthModal('register', 'Đăng ký thành viên để lưu sản phẩm yêu thích và đặt hàng!')">
+                    ĐĂNG KÝ THÀNH VIÊN
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block text-end">
+              <div class="border border-secondary p-4 d-inline-block text-start bg-black">
+                <div class="small text-warning fw-bold mb-1">FEATURED DROP</div>
+                <div class="fs-5 fw-bold">BOXY TEE &amp; TECHWEAR</div>
+                <div class="small text-secondary mt-1">Chất liệu Cotton 250gsm • S / M / L / XL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="banner-slide-light">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <span class="banner-kicker mb-3">CHƯƠNG TRÌNH ƯU ĐÃI THÀNH VIÊN</span>
+              <h2 class="display-6 fw-black text-uppercase mb-2">
+                TÍCH HỢP WISHLIST &amp; ĐẶT HÀNG NHANH
+              </h2>
+              <p class="text-secondary mb-4">
+                Lưu lại các mẫu áo khoác, hoodie và quần jeans yêu thích để theo dõi tồn kho và thanh toán chỉ trong 1 bước.
+              </p>
+              <a href="{{ url_for('new_arrivals') }}" class="btn btn-fashion px-4 py-2">XEM SẢN PHẨM MỚI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroBanner" data-bs-slide="prev" style="width: 42px;">
+      <span class="carousel-control-prev-icon bg-dark p-2" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroBanner" data-bs-slide="next" style="width: 42px;">
+      <span class="carousel-control-next-icon bg-dark p-2" aria-hidden="true"></span>
+    </button>
+  </div>
+{% endif %}
+
+<!-- KHU VỰC TÌM KIẾM & BỘ LỌC -->
+<div id="search-bar" class="filter-toolbar mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-1">
+      <span class="small fw-bold text-uppercase me-2 text-muted"><i class="bi bi-funnel me-1"></i>Danh mục:</span>
+      <a href="{{ url_for(request.endpoint, q=q, sort=sort, in_stock=in_stock) }}#catalog"
+         class="cat-tab {% if not selected_category_id %}active{% endif %}">
+        Tất cả
+      </a>
+      {% for cat in categories %}
+        <a href="{{ url_for(request.endpoint, category_id=cat.id, q=q, sort=sort, in_stock=in_stock) }}#catalog"
+           class="cat-tab {% if selected_category_id == cat.id %}active{% endif %}">
+          {{ cat.name }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="small text-muted">
+      Hiển thị <strong class="text-dark">{{ products|length }}</strong> sản phẩm
+    </div>
+  </div>
+
+  <form method="get" action="{{ url_for(request.endpoint) }}#catalog" class="row g-2 align-items-center">
+    {% if selected_category_id %}
+      <input type="hidden" name="category_id" value="{{ selected_category_id }}">
+    {% endif %}
+
+    <div class="col-md-5">
+      <div class="input-group input-group-sm">
+        <span class="input-group-text bg-white border-dark"><i class="bi bi-search"></i></span>
+        <input type="text" name="q" value="{{ q }}" class="form-control border-dark"
+               placeholder="Tìm theo tên áo, quần, thương hiệu, màu sắc...">
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <select name="sort" class="form-select form-select-sm border-dark" onchange="this.form.submit()">
+        <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Sắp xếp: Mới nhất</option>
+        <option value="bestseller" {% if sort == 'bestseller' %}selected{% endif %}>Sắp xếp: Bán chạy nhất</option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Giá: Thấp → Cao</option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Giá: Cao → Thấp</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select name="in_stock" class="form-select form-select-sm border-dark" onchange="this.form.submit()">
+        <option value="" {% if not in_stock %}selected{% endif %}>Tình trạng: Tất cả</option>
+        <option value="1" {% if in_stock == '1' %}selected{% endif %}>Chỉ lấy còn hàng</option>
+      </select>
+    </div>
+
+    <div class="col-12 col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-fashion btn-sm flex-grow-1">Lọc / Tìm</button>
+      {% if q or selected_category_id or in_stock %}
+        <a href="{{ url_for(request.endpoint) }}#catalog" class="btn btn-outline-dark btn-sm" title="Đặt lại bộ lọc">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<!-- LƯỚI SẢN PHẨM VUÔNG -->
+<div id="catalog">
+  {% if products %}
+  <div class="row g-0 nocturnal-grid">
+    {% for product in products %}
+    {% set is_liked = product.id in wishlist_ids %}
+    {% set sold_count = sold_map.get(product.id, 0) %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="nocturnal-card">
+        <div class="nocturnal-img-box">
+          {% if current_user.is_authenticated %}
+            <form method="post" action="{{ url_for('toggle_wishlist', product_id=product.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="wishlist-heart-btn {% if is_liked %}liked{% endif %}"
+                      title="{{ 'Bỏ yêu thích' if is_liked else 'Thêm vào yêu thích' }}">
+                <i class="bi {{ 'bi-heart-fill' if is_liked else 'bi-heart' }}"></i>
+              </button>
+            </form>
+          {% else %}
+            <button type="button" class="wishlist-heart-btn" title="Thêm vào yêu thích"
+                    onclick="openAuthModal('login', 'Vui lòng đăng nhập để thêm sản phẩm vào danh sách Yêu thích!')">
+              <i class="bi bi-heart"></i>
+            </button>
+          {% endif %}
+
+          <a href="{{ url_for('product_detail', product_id=product.id) }}" class="d-block w-100 h-100 text-decoration-none">
+            {% if product.image %}
+              <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
+            {% else %}
+              <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-secondary p-3 text-center">
+                <i class="bi bi-bag fs-1 mb-2"></i>
+                <span class="small fw-semibold text-dark">{{ product.name }}</span>
+                <span class="text-muted" style="font-size: 0.72rem;">{{ product.brand }}</span>
+              </div>
+            {% endif %}
+          </a>
+
+          {% if product.stock == 0 %}
+            <span class="sale-tag sold-out">HẾT HÀNG</span>
+          {% elif page_mode == 'bestseller' %}
+            <span class="sale-tag">TOP #{{ loop.index }}</span>
+          {% elif page_mode == 'new' %}
+            <span class="sale-tag new-drop">NEW</span>
+          {% elif product.stock <= 5 %}
+            <span class="sale-tag">CÒN {{ product.stock }}</span>
+          {% else %}
+            <span class="sale-tag">-15%</span>
+          {% endif %}
+
+          {% if product.stock > 0 %}
+            {% if current_user.is_authenticated %}
+              <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="quick-bag-btn" title="Thêm nhanh vào giỏ">
+                  <i class="bi bi-bag-plus"></i>
+                </button>
+              </form>
+            {% else %}
+              <button type="button" class="quick-bag-btn" title="Thêm nhanh vào giỏ"
+                      onclick="openAuthModal('login', 'Vui lòng đăng nhập để mua sản phẩm này!')">
+                <i class="bi bi-bag-plus"></i>
+              </button>
+            {% endif %}
+          {% endif %}
+        </div>
+
+        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-title-link">
+          {{ product.name }}
+        </a>
+
+        <div class="swatch-box">
+          <span class="color-square" title="Màu: {{ product.color }}"></span>
+          <span class="size-mini-tag">{{ product.color }}</span>
+          <span class="size-mini-tag">{{ product.sizes }}</span>
+          {% if page_mode == 'bestseller' %}
+            <span class="size-mini-tag text-danger fw-bold">Đã bán {{ sold_count }}</span>
+          {% endif %}
+        </div>
+
+        <div class="mt-auto pt-1">
+          <div class="price-current">{{ "{:,.0f}".format(product.price) }} VND</div>
+          <span class="price-old">{{ "{:,.0f}".format((product.price * 1.15) | int) }} VND</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5 border">
+    <p class="text-muted mb-2">Không tìm thấy sản phẩm nào phù hợp với bộ lọc.</p>
+    <a href="{{ url_for(request.endpoint) }}#catalog" class="btn btn-fashion btn-sm px-4">Xem tất cả sản phẩm</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

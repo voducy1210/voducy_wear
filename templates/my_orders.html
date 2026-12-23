@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Đơn hàng của tôi - DY FASHION{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4"><i class="bi bi-receipt-cutoff me-2 text-teal"></i>Lịch Sử Đơn Hàng Của Tôi</h3>
+
+{% if orders %}
+  <div class="d-flex flex-column gap-3">
+    {% for order in orders %}
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-3 gap-2">
+        <div>
+          <span class="fw-bold fs-5">Đơn hàng #{{ order.id }}</span>
+          <span class="text-muted small ms-2">{{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+        </div>
+        <div>
+          {% set badge_cls = 'bg-warning text-dark' if order.status == 'Chờ xác nhận' else ('bg-info text-dark' if order.status == 'Đang giao' else ('bg-success' if order.status == 'Hoàn tất' else 'bg-danger')) %}
+          <span class="badge {{ badge_cls }} rounded-pill px-3 py-2">{{ order.status }}</span>
+        </div>
+      </div>
+
+      {% for item in order.items %}
+        <div class="d-flex justify-content-between small mb-2">
+          <span>
+            <strong>{{ item.product.name }}</strong>
+            <span class="badge bg-light text-dark border ms-1">Size {{ item.size }}</span>
+            × {{ item.quantity }}
+          </span>
+          <span>{{ "{:,.0f}".format(item.unit_price * item.quantity) }}đ</span>
+        </div>
+      {% endfor %}
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center border-top pt-3 mt-2">
+        <small class="text-muted">Giao tới: {{ order.address }}</small>
+        <div class="fw-bold fs-5 text-danger">Tổng tiền: {{ "{:,.0f}".format(order.total_amount) }}đ</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+    <p class="text-muted mb-3">Bạn chưa có đơn hàng nào tại DY FASHION.</p>
+    <a href="{{ url_for('products_list') }}" class="btn btn-fashion rounded-pill px-4">Mua sắm ngay</a>
+  </div>
+{% endif %}
+{% endblock %}

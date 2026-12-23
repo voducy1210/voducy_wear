@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Quản lý sản phẩm - DY FASHION{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">Quản Lý Sản Phẩm Thời Trang</h3>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm rounded-3">← Dashboard</a>
+    <a href="{{ url_for('admin_product_new') }}" class="btn btn-fashion btn-sm rounded-3">+ Thêm sản phẩm</a>
+  </div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Tìm tên hoặc thương hiệu...">
+  </div>
+  <div class="col-md-3">
+    <select name="category_id" class="form-select form-select-sm">
+      <option value="">Tất cả danh mục</option>
+      {% for c in categories %}
+        <option value="{{ c.id }}" {% if selected_category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="stock" class="form-select form-select-sm">
+      <option value="">Tất cả tồn kho</option>
+      <option value="in_stock" {% if stock_filter == 'in_stock' %}selected{% endif %}>Còn hàng</option>
+      <option value="low_stock" {% if stock_filter == 'low_stock' %}selected{% endif %}>Sắp hết (≤ 5)</option>
+      <option value="out_of_stock" {% if stock_filter == 'out_of_stock' %}selected{% endif %}>Hết hàng</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-dark btn-sm w-100" type="submit">Lọc</button>
+  </div>
+</form>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th>Ảnh</th>
+          <th>Tên sản phẩm</th>
+          <th>Danh mục</th>
+          <th>Size &amp; Màu</th>
+          <th>Giá bán</th>
+          <th>Tồn kho</th>
+          <th class="text-end">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>
+            {% if p.image %}
+              <img src="{{ url_for('static', filename='uploads/' + p.image) }}" width="48" height="48" class="rounded object-fit-cover">
+            {% else %}
+              <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width:48px;height:48px;"><i class="bi bi-image text-muted"></i></div>
+            {% endif %}
+          </td>
+          <td>
+            <div class="fw-bold">{{ p.name }}</div>
+            <span class="text-muted">{{ p.brand }}</span>
+          </td>
+          <td>{{ p.category.name }}</td>
+          <td>
+            <div>Size: <strong>{{ p.sizes }}</strong></div>
+            <span class="text-muted">Màu: {{ p.color }}</span>
+          </td>
+          <td class="fw-bold text-danger">{{ "{:,.0f}".format(p.price) }}đ</td>
+          <td>{{ p.stock }}</td>
+          <td class="text-end">
+            <a href="{{ url_for('admin_product_edit', product_id=p.id) }}" class="btn btn-sm btn-outline-primary">Sửa</a>
+            {% if p.id not in ordered_product_ids %}
+              <form method="post" action="{{ url_for('admin_product_delete', product_id=p.id) }}" class="d-inline" onsubmit="return confirm('Xoá sản phẩm này?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Xoá</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if pagination.pages > 1 %}
+<nav class="mt-3">
+  <ul class="pagination pagination-sm justify-content-center">
+    {% for page_num in pagination.iter_pages() %}
+      {% if page_num %}
+        <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+          <a class="page-link" href="{{ url_for('admin_products', page=page_num, q=q, category_id=selected_category_id, stock=stock_filter) }}">{{ page_num }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}
